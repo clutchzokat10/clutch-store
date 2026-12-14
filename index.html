@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <title>CLUTCH STORE | Find the Perfect Gift</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>CLUTCH STORE</h1>
+    <p>THE ART OF GIFTING</p>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Find the perfect gift.</h2>
+      <p>Tell us about someone special. We'll help you find a gift they'll love.</p>
+    </section>
+
+    <section class="gift-form">
+      <h2>Let's find a gift 🎁</h2>
+
+      <label>Who are you buying for?</label>
+      <select id="recipient">
+        <option>Friend</option>
+        <option>Boyfriend / Girlfriend</option>
+        <option>Mother / Father</option>
+        <option>Brother / Sister</option>
+        <option>Someone else</option>
+      </select>
+
+      <label>How old are they?</label>
+      <input id="age" type="number" placeholder="Enter their age">
+
+      <label>What's the occasion?</label>
+      <select id="occasion">
+        <option>Birthday</option>
+        <option>Anniversary</option>
+        <option>Graduation</option>
+        <option>Christmas</option>
+        <option>Valentine's Day</option>
+        <option>Just because</option>
+      </select>
+
+      <label>What do they like?</label>
+      <textarea id="interests" placeholder="Gaming, football, fashion, music..."></textarea>
+
+      <label>What's your budget?</label>
+      <div class="budget">
+        <select id="currency">
+          <option value="GHS">GHS ₵</option>
+          <option value="USD">USD $</option>
+        </select>
+        <input id="budget" type="number" placeholder="Your budget">
+      </div>
+
+      <label>Where are you located?</label>
+      <input id="location" placeholder="e.g. Accra, Ghana">
+
+      <button onclick="findGifts()">FIND THE PERFECT GIFTS ✨</button>
+
+      <div id="results"></div>
+    </section>
+  </main>
+
+  <footer>CLUTCH STORE © 2026</footer>
+  <script src="app.js"></script>
+</body>
+</html>
