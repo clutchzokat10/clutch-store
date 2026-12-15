@@ -1,96 +1,121 @@
 
-// CLUTCH STORE — Gift Finder
-// 10 recommendations, interest matching and location-based shop searches.
-// Store links use Google Maps. Prices are estimates, not verified live prices.
+/* ==========================================
+   CLUTCH STORE — IMPROVED GIFT ENGINE
+   Matches multiple interests and creates
+   up to 10 varied gift recommendations.
+========================================== */
 
 const giftCatalogue = [
   // FOOTBALL
-  { name: "Personalised football shirt", tags: ["football", "sports"], shop: "sports shops", ghs: 350, usd: 25, detail: "A football shirt with their favourite name or number." },
-  { name: "Football boots", tags: ["football", "sports"], shop: "football boots", ghs: 500, usd: 40, detail: "A pair of boots for training or playing." },
-  { name: "Football club scarf", tags: ["football", "sports"], shop: "football merchandise", ghs: 150, usd: 12, detail: "A scarf in the colours of their favourite club." },
-  { name: "Mini football training set", tags: ["football", "sports"], shop: "sports equipment", ghs: 250, usd: 20, detail: "Training cones and practice equipment." },
-  { name: "Football-themed water bottle", tags: ["football", "sports"], shop: "sports shops", ghs: 100, usd: 8, detail: "A reusable bottle for training days." },
+  {name:"Personalised football shirt",tags:["football","sports"],shop:"sports shops",ghs:350,usd:25,detail:"A shirt with their favourite name or number.",styles:["personalised","luxury"]},
+  {name:"Football boots",tags:["football","sports"],shop:"sports shops",ghs:500,usd:40,detail:"Boots for training and playing.",styles:["practical"]},
+  {name:"Football club scarf",tags:["football","sports"],shop:"sports merchandise shops",ghs:150,usd:12,detail:"A scarf in their favourite club colours.",styles:["thoughtful"]},
+  {name:"Football training cones",tags:["football","sports"],shop:"sports equipment shops",ghs:120,usd:10,detail:"Training equipment for practising football.",styles:["practical"]},
+  {name:"Mini football",tags:["football","sports"],shop:"sports shops",ghs:100,usd:8,detail:"A football for casual practice.",styles:["fun"]},
+  {name:"Football water bottle",tags:["football","sports"],shop:"sports shops",ghs:100,usd:8,detail:"A reusable bottle for training days.",styles:["practical"]},
+  {name:"Football poster",tags:["football","art"],shop:"printing shops",ghs:100,usd:8,detail:"A poster featuring their favourite player.",styles:["personalised"]},
+  {name:"Football backpack",tags:["football","fashion"],shop:"sports shops",ghs:250,usd:20,detail:"A useful bag for carrying football gear.",styles:["practical"]},
 
   // GAMING
-  { name: "Gaming headset", tags: ["gaming", "technology"], shop: "gaming accessories", ghs: 450, usd: 35, detail: "A headset for gaming and talking to teammates." },
-  { name: "Gaming mouse", tags: ["gaming", "technology"], shop: "computer accessories", ghs: 250, usd: 20, detail: "A responsive mouse for PC gaming." },
-  { name: "Controller charging stand", tags: ["gaming", "technology"], shop: "gaming accessories", ghs: 200, usd: 16, detail: "A stand to keep controllers organised and charged." },
-  { name: "Gaming desk mat", tags: ["gaming", "technology"], shop: "computer accessories", ghs: 150, usd: 12, detail: "A large mat for a gaming desk." },
-  { name: "LED gaming room lights", tags: ["gaming", "technology"], shop: "electronics shops", ghs: 180, usd: 14, detail: "LED lights to decorate their gaming setup." },
+  {name:"Gaming headset",tags:["gaming","technology"],shop:"gaming accessory shops",ghs:450,usd:35,detail:"A headset for gaming and team communication.",styles:["practical"]},
+  {name:"Gaming mouse",tags:["gaming","technology"],shop:"computer shops",ghs:250,usd:20,detail:"A responsive mouse for PC gaming.",styles:["practical"]},
+  {name:"Controller charging stand",tags:["gaming","technology"],shop:"gaming shops",ghs:200,usd:16,detail:"A stand for organising controllers.",styles:["practical"]},
+  {name:"Gaming desk mat",tags:["gaming","technology"],shop:"computer accessory shops",ghs:150,usd:12,detail:"A large mat for a gaming setup.",styles:["practical"]},
+  {name:"Gaming room LED lights",tags:["gaming","technology"],shop:"electronics shops",ghs:180,usd:14,detail:"Colourful lights for their gaming room.",styles:["fun"]},
+  {name:"Gaming-themed mug",tags:["gaming","general"],shop:"gift shops",ghs:90,usd:8,detail:"A mug featuring a gaming design.",styles:["fun"]},
+  {name:"Gaming phone stand",tags:["gaming","technology"],shop:"phone accessory shops",ghs:100,usd:8,detail:"A stand for mobile gaming.",styles:["practical"]},
+  {name:"Gaming gift card",tags:["gaming","technology"],shop:"gaming stores",ghs:200,usd:15,detail:"Credit for a compatible gaming platform. Check regional availability.",styles:["fun"]},
 
   // MUSIC
-  { name: "Wireless headphones", tags: ["music", "technology"], shop: "electronics shops", ghs: 400, usd: 30, detail: "Wireless headphones for music on the go." },
-  { name: "Portable Bluetooth speaker", tags: ["music", "technology"], shop: "electronics shops", ghs: 350, usd: 27, detail: "A portable speaker for listening with friends." },
-  { name: "Personalised music poster", tags: ["music", "art"], shop: "print shops", ghs: 120, usd: 10, detail: "A poster featuring an artist or favourite album." },
+  {name:"Wireless headphones",tags:["music","technology"],shop:"electronics shops",ghs:400,usd:30,detail:"Headphones for enjoying their favourite music.",styles:["practical"]},
+  {name:"Bluetooth speaker",tags:["music","technology"],shop:"electronics shops",ghs:350,usd:27,detail:"A portable speaker for music.",styles:["fun"]},
+  {name:"Favourite artist poster",tags:["music","art"],shop:"printing shops",ghs:120,usd:10,detail:"A poster featuring a favourite musician.",styles:["personalised"]},
+  {name:"Music-themed bracelet",tags:["music","jewellery"],shop:"jewellery shops",ghs:100,usd:8,detail:"A small accessory inspired by music.",styles:["thoughtful"]},
+  {name:"Mini karaoke microphone",tags:["music","technology"],shop:"electronics shops",ghs:250,usd:20,detail:"A microphone for singing at home.",styles:["fun"]},
+  {name:"Personalised playlist print",tags:["music","art"],shop:"printing shops",ghs:100,usd:8,detail:"A printed design inspired by their favourite song.",styles:["personalised"]},
 
   // TECHNOLOGY
-  { name: "Power bank", tags: ["technology"], shop: "phone accessories", ghs: 250, usd: 20, detail: "A portable charger for their phone." },
-  { name: "Phone stand", tags: ["technology"], shop: "phone accessories", ghs: 80, usd: 7, detail: "A useful stand for watching videos or video calls." },
-  { name: "Smart LED desk lamp", tags: ["technology"], shop: "electronics shops", ghs: 220, usd: 18, detail: "A desk lamp for studying or working." },
-
-  // BASKETBALL
-  { name: "Basketball", tags: ["basketball", "sports"], shop: "sports shops", ghs: 220, usd: 18, detail: "A basketball for practice and games." },
-  { name: "Basketball jersey", tags: ["basketball", "sports"], shop: "sports clothing shops", ghs: 300, usd: 24, detail: "A jersey inspired by their favourite team." },
+  {name:"Power bank",tags:["technology"],shop:"phone accessory shops",ghs:250,usd:20,detail:"A portable charger for their phone.",styles:["practical"]},
+  {name:"Phone stand",tags:["technology"],shop:"phone accessory shops",ghs:80,usd:7,detail:"A useful phone stand for a desk.",styles:["practical"]},
+  {name:"Smart desk lamp",tags:["technology"],shop:"electronics shops",ghs:220,usd:18,detail:"A stylish lamp for studying or working.",styles:["practical"]},
+  {name:"Wireless charging pad",tags:["technology"],shop:"electronics shops",ghs:200,usd:16,detail:"A charging pad for compatible devices.",styles:["practical"]},
 
   // FASHION AND BEAUTY
-  { name: "Personalised bracelet", tags: ["fashion", "jewellery"], shop: "jewellery shops", ghs: 150, usd: 12, detail: "A bracelet with their initials or a meaningful date." },
-  { name: "Everyday backpack", tags: ["fashion"], shop: "bag shops", ghs: 300, usd: 24, detail: "A practical backpack for everyday use." },
-  { name: "Skincare gift set", tags: ["beauty"], shop: "beauty shops", ghs: 250, usd: 20, detail: "A small skincare set. Check that the products suit the recipient." },
-  { name: "Perfume gift set", tags: ["beauty"], shop: "perfume shops", ghs: 350, usd: 28, detail: "A fragrance gift set for someone who enjoys perfume." },
+  {name:"Personalised bracelet",tags:["fashion","jewellery"],shop:"jewellery shops",ghs:150,usd:12,detail:"A bracelet with their initials.",styles:["personalised"]},
+  {name:"Everyday backpack",tags:["fashion"],shop:"bag shops",ghs:300,usd:24,detail:"A useful everyday backpack.",styles:["practical"]},
+  {name:"Skincare gift set",tags:["beauty"],shop:"beauty shops",ghs:250,usd:20,detail:"A small skincare set.",styles:["thoughtful"]},
+  {name:"Perfume gift set",tags:["beauty"],shop:"perfume shops",ghs:350,usd:28,detail:"A fragrance gift set.",styles:["luxury"]},
+
+  // BASKETBALL
+  {name:"Basketball",tags:["basketball","sports"],shop:"sports shops",ghs:220,usd:18,detail:"A basketball for practice and games.",styles:["practical"]},
+  {name:"Basketball jersey",tags:["basketball","sports"],shop:"sports clothing shops",ghs:300,usd:24,detail:"A jersey inspired by their favourite team.",styles:["personalised"]},
 
   // READING AND ART
-  { name: "Book by a favourite author", tags: ["reading"], shop: "bookshops", ghs: 120, usd: 10, detail: "A book in a genre or series they enjoy." },
-  { name: "Sketchbook and pencil set", tags: ["art"], shop: "art supply shops", ghs: 150, usd: 12, detail: "A creative set for drawing and sketching." },
+  {name:"Book by a favourite author",tags:["reading"],shop:"bookshops",ghs:120,usd:10,detail:"A book in a genre they enjoy.",styles:["thoughtful"]},
+  {name:"Sketchbook and pencil set",tags:["art"],shop:"art supply shops",ghs:150,usd:12,detail:"A creative drawing set.",styles:["practical"]},
 
-  // COOKING AND TRAVEL
-  { name: "Personalised cooking apron", tags: ["cooking"], shop: "homeware shops", ghs: 130, usd: 11, detail: "An apron with their name or a fun message." },
-  { name: "Travel organiser pouch", tags: ["travel"], shop: "travel shops", ghs: 120, usd: 10, detail: "A pouch for keeping travel essentials together." },
-
-  // MOVIES, PETS, NATURE
-  { name: "Movie night gift bundle", tags: ["movies"], shop: "gift shops", ghs: 180, usd: 15, detail: "A themed bundle with snacks and a cosy movie-night accessory." },
-  { name: "Pet toy and treat bundle", tags: ["pets"], shop: "pet shops", ghs: 150, usd: 12, detail: "A small bundle for someone who has a pet." },
-  { name: "Indoor plant in a decorative pot", tags: ["nature"], shop: "plant nurseries", ghs: 130, usd: 11, detail: "A small plant to brighten a room." },
-
-  // GENERAL GIFTS
-  { name: "Personalised photo frame", tags: ["general", "photography"], shop: "gift shops and photo shops", ghs: 120, usd: 10, detail: "A frame for a favourite memory." },
-  { name: "Custom name keyring", tags: ["general", "fashion"], shop: "gift shops", ghs: 60, usd: 5, detail: "A small personalised keepsake." },
-  { name: "Custom printed mug", tags: ["general", "art"], shop: "printing shops", ghs: 90, usd: 8, detail: "A mug with a name, photo or favourite design." }
+  // GENERAL
+  {name:"Personalised photo frame",tags:["general","photography"],shop:"gift shops",ghs:120,usd:10,detail:"A frame for a favourite memory.",styles:["personalised","thoughtful"]},
+  {name:"Custom name keyring",tags:["general","fashion"],shop:"gift shops",ghs:60,usd:5,detail:"A personalised keepsake.",styles:["personalised"]},
+  {name:"Custom printed mug",tags:["general","art"],shop:"printing shops",ghs:90,usd:8,detail:"A mug with their name or favourite design.",styles:["personalised"]},
+  {name:"Movie night gift bundle",tags:["movies","general"],shop:"gift shops",ghs:180,usd:15,detail:"A bundle for a cosy movie night.",styles:["fun"]},
+  {name:"Indoor plant in a decorative pot",tags:["nature"],shop:"plant nurseries",ghs:130,usd:11,detail:"A small plant to brighten a room.",styles:["thoughtful"]},
+  {name:"Travel organiser pouch",tags:["travel"],shop:"travel shops",ghs:120,usd:10,detail:"A pouch for travel essentials.",styles:["practical"]}
 ];
 
 let deviceCoordinates = null;
 
+const interestAliases = {
+  football:["football","soccer","futbol","premier league","man united","manchester united","arsenal","chelsea","real madrid","barcelona","liverpool"],
+  gaming:["gaming","games","video games","playstation","ps5","ps4","xbox","nintendo","minecraft","fortnite","fifa","fc 26","roblox","pc gaming"],
+  music:["music","singing","singer","rap","hip hop","afrobeats","afrobeat","piano","guitar","dj"],
+  technology:["technology","tech","gadgets","computers","phones","coding","electronics"],
+  basketball:["basketball","nba"],
+  sports:["sports","fitness","gym","running"],
+  fashion:["fashion","clothes","style","shoes","sneakers"],
+  beauty:["beauty","makeup","skincare","perfume","fragrance"],
+  jewellery:["jewellery","jewelry","bracelets","necklaces"],
+  reading:["reading","books","novels"],
+  art:["art","drawing","painting","design"],
+  photography:["photography","cameras","photos"],
+  movies:["movies","films","cinema","netflix"],
+  travel:["travel","travelling","adventure"],
+  nature:["nature","plants","gardening"],
+  cooking:["cooking","baking","food"],
+  pets:["pets","dogs","cats"],
+  general:["general"]
+};
+
 function getElementValue(id) {
   const element = document.getElementById(id);
   if (!element) return "";
-  if (element.tagName === "SELECT" && element.multiple) {
-    return Array.from(element.selectedOptions).map(option => option.value);
-  }
   return element.value || "";
 }
 
 function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, character => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[character]);
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[c]);
 }
 
-function normaliseInterests(value) {
-  const values = Array.isArray(value) ? value : String(value).split(/[,;]+/);
-  return values.map(item => item.trim().toLowerCase()).filter(Boolean);
+function normaliseInterests(raw) {
+  const text = String(raw || "").toLowerCase();
+  const words = text.split(/[,;\n]+/).map(x => x.trim()).filter(Boolean);
+  const matched = new Set();
+
+  words.forEach(word => {
+    Object.entries(interestAliases).forEach(([category, aliases]) => {
+      if (aliases.some(alias => word === alias || word.includes(alias))) {
+        matched.add(category);
+      }
+    });
+  });
+
+  return [...matched];
 }
 
 function getCurrency() {
-  const value = String(getElementValue("currency")).toUpperCase();
-  return value.includes("USD") || value.includes("DOLLAR") ? "USD" : "GHS";
-}
-
-function formatPrice(gift, currency) {
-  const amount = currency === "USD" ? gift.usd : gift.ghs;
-  return currency === "USD" ? `$${amount}` : `GH₵${amount}`;
+  return String(getElementValue("currency")).toUpperCase() === "USD" ? "USD" : "GHS";
 }
 
 function getLocationText() {
@@ -102,159 +127,167 @@ function getLocationText() {
 
 function getMapsLink(searchTerm) {
   const location = getLocationText();
-  const fullSearch = location
-    ? `${searchTerm} near ${location}`
-    : searchTerm;
-
-  return "https://www.google.com/maps/search/?api=1&query=" +
-    encodeURIComponent(fullSearch);
+  const query = location ? `${searchTerm} near ${location}` : searchTerm;
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
 }
 
-function setupLocationButton() {
-  const locationInput = document.getElementById("location");
-  if (!locationInput || document.getElementById("useMyLocation")) return;
+function getStylePreference() {
+  const style = getElementValue("giftStyle");
+  const feeling = getElementValue("giftFeeling");
+  return [style, feeling].filter(Boolean);
+}
 
-  const button = document.createElement("button");
-  button.type = "button";
-  button.id = "useMyLocation";
-  button.textContent = "📍 Use my current location";
-  button.style.cssText =
-    "margin:8px 0;padding:10px 14px;border:1px solid #c49a36;" +
-    "border-radius:8px;background:#171717;color:#e5bd59;cursor:pointer;";
-
-  locationInput.insertAdjacentElement("afterend", button);
-
-  locationInput.addEventListener("input", () => {
-    deviceCoordinates = null;
-  });
-
-  button.addEventListener("click", () => {
-    if (!navigator.geolocation) {
-      alert("Your browser does not support location sharing. Please type your city or town instead.");
-      return;
-    }
-
-    button.disabled = true;
-    button.textContent = "Finding your location...";
-
-    navigator.geolocation.getCurrentPosition(
-      position => {
-        deviceCoordinates = {
-          latitude: position.coords.latitude,
-          longitude: position.coords.longitude
-        };
-        locationInput.value = "Using my current location";
-        button.textContent = "✓ Current location selected";
-        button.disabled = false;
-      },
-      () => {
-        button.textContent = "📍 Use my current location";
-        button.disabled = false;
-        alert("We couldn't access your location. Please allow location permission or type your city or town.");
-      },
-      { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
-    );
-  });
+function getPersonality() {
+  return getElementValue("personality");
 }
 
 function findGifts() {
   const interests = normaliseInterests(getElementValue("interests"));
   const currency = getCurrency();
-  const budgetValue = Number(getElementValue("budget"));
-  const hasBudget = Number.isFinite(budgetValue) && budgetValue > 0;
+  const budget = Number(getElementValue("budget"));
+  const hasBudget = Number.isFinite(budget) && budget > 0;
+  const styles = getStylePreference();
+  const personality = getPersonality();
 
-  const recipient = String(getElementValue("recipient")).trim();
-  const age = String(getElementValue("age")).trim();
-  const occasion = String(getElementValue("occasion")).trim();
-  const location = getLocationText();
+  const recipient = getElementValue("recipient");
+  const age = getElementValue("age");
+  const occasion = getElementValue("occasion");
 
-  let matchingGifts = giftCatalogue.filter(gift => {
-    if (interests.length === 0) return true;
-    return gift.tags.some(tag => interests.includes(tag));
+  let candidates = giftCatalogue.map(gift => {
+    const matchingTags = gift.tags.filter(tag => interests.includes(tag));
+    const styleMatches = styles.filter(style => gift.styles.includes(style)).length;
+    const personalityBonus =
+      personality === "sporty" && gift.tags.includes("sports") ? 1 :
+      personality === "techy" && gift.tags.includes("technology") ? 1 :
+      personality === "creative" && gift.tags.includes("art") ? 1 :
+      0;
+
+    return {
+      ...gift,
+      score: matchingTags.length * 10 + styleMatches * 2 + personalityBonus,
+      matchedTags: matchingTags
+    };
+  }).filter(gift => {
+    const price = currency === "USD" ? gift.usd : gift.ghs;
+    const interestMatches = interests.length === 0 || gift.matchedTags.length > 0;
+    const budgetMatches = !hasBudget || price <= budget;
+    return interestMatches && budgetMatches;
   });
 
-  if (hasBudget) {
-    matchingGifts = matchingGifts.filter(gift => {
-      const price = currency === "USD" ? gift.usd : gift.ghs;
-      return price <= budgetValue;
-    });
+  // Sort by relevance, but vary gifts between matching interests.
+  candidates.sort((a,b) => b.score - a.score);
+
+  // Round-robin selection: give each chosen interest a chance.
+  const recommendations = [];
+  const used = new Set();
+
+  const orderedInterests = interests.length ? interests : ["general"];
+
+  while (recommendations.length < 10) {
+    let added = false;
+
+    for (const interest of orderedInterests) {
+      if (recommendations.length >= 10) break;
+
+      const gift = candidates.find(item =>
+        !used.has(item.name) && item.matchedTags.includes(interest)
+      );
+
+      if (gift) {
+        recommendations.push(gift);
+        used.add(gift.name);
+        added = true;
+      }
+    }
+
+    if (!added) break;
   }
 
-  // Keep results relevant and avoid showing the same gift twice.
-  const recommendations = matchingGifts.slice(0, 10);
-  const results = document.getElementById("results");
+  // Fill remaining spaces with other relevant gifts.
+  candidates.forEach(gift => {
+    if (recommendations.length < 10 && !used.has(gift.name)) {
+      recommendations.push(gift);
+      used.add(gift.name);
+    }
+  });
 
+  const results = document.getElementById("results");
   if (!results) {
-    alert("I couldn't find the results area on the page. Please check that index.html contains an element with id='results'.");
+    alert("The results section is missing from index.html.");
     return;
   }
 
   if (recommendations.length === 0) {
-    results.innerHTML = `
-      <h2>No matching gifts found</h2>
-      <p>Try increasing the budget or selecting another interest.</p>
-    `;
+    results.innerHTML = "<h2>No matching gifts found</h2><p>Try increasing your budget or entering different interests.</p>";
     return;
   }
 
-  const heading = `
-    <h2>YOUR 10 GIFT IDEAS</h2>
-    <p>
-      ${recipient ? "For " + escapeHTML(recipient) : "Personalised gift ideas"}
-      ${age ? " · Age " + escapeHTML(age) : ""}
-      ${occasion ? " · " + escapeHTML(occasion) : ""}
-    </p>
-    <p>Showing ${recommendations.length} matching idea(s). Prices are estimates.</p>
-  `;
-
-  const cards = recommendations.map((gift, index) => {
-    const shopSearch = `${gift.shop} ${gift.name}`;
-    const mapsLink = getMapsLink(shopSearch);
-    const productSearch = getMapsLink(gift.name);
-
+  const cards = recommendations.map((gift,index) => {
+    const price = currency === "USD" ? `$${gift.usd}` : `GH₵${gift.ghs}`;
+    const mapLink = getMapsLink(`${gift.shop} ${gift.name}`);
     return `
-      <article class="gift-card" style="
-        background:#171717;
-        color:#f5f0e5;
-        border:1px solid #b28a32;
-        border-radius:12px;
-        padding:16px;
-        margin:12px 0;
-      ">
-        <p style="color:#d5ad50;font-weight:bold;">GIFT ${index + 1}</p>
+      <article class="gift-card">
+        <p>GIFT ${index + 1}</p>
         <h3>${escapeHTML(gift.name)}</h3>
         <p>${escapeHTML(gift.detail)}</p>
-        <p><strong>Estimated price:</strong> ${formatPrice(gift, currency)}</p>
-        <p style="font-size:13px;color:#d0c6ad;">
-          This is an estimated guide price, not a confirmed shop price.
-        </p>
-        <a href="${mapsLink}" target="_blank" rel="noopener noreferrer"
-          style="display:inline-block;background:#c49a36;color:#111;padding:10px 14px;
-          border-radius:7px;text-decoration:none;font-weight:bold;margin:5px 5px 5px 0;">
-          📍 Find a Store
-        </a>
-        <a href="${productSearch}" target="_blank" rel="noopener noreferrer"
-          style="display:inline-block;border:1px solid #c49a36;color:#e5bd59;padding:10px 14px;
-          border-radius:7px;text-decoration:none;margin:5px 0;">
-          🔎 Search this Gift
-        </a>
+        <p><strong>Estimated price: ${price}</strong></p>
+        <p><small>Suggested interests: ${escapeHTML(gift.matchedTags.join(", ") || "General")}</small></p>
+        <a href="${mapLink}" target="_blank" rel="noopener noreferrer">📍 Find a Store</a>
       </article>
     `;
   }).join("");
 
-  const locationNote = location
-    ? "Store searches are based on: " + escapeHTML(location)
-    : "Enter a city or use your current location to make store searches more local.";
-
-  results.innerHTML = heading + cards + `
-    <p style="margin-top:18px;color:#b99b57;">${locationNote}</p>
-    <p style="font-size:13px;">
-      Store links open Google Maps. Check with the shop for availability and the latest price.
-    </p>
+  results.innerHTML = `
+    <h2>Your Gift Recommendations 🎁</h2>
+    <p>We found ${recommendations.length} gift ideas for ${escapeHTML(recipient || "your recipient")}.</p>
+    ${age ? `<p>Age: ${escapeHTML(age)}</p>` : ""}
+    ${occasion ? `<p>Occasion: ${escapeHTML(occasion)}</p>` : ""}
+    ${cards}
+    <p>Prices are estimates. Contact shops to confirm availability and prices.</p>
   `;
 }
 
-// Make the function available to the existing Find Gifts button.
 window.findGifts = findGifts;
 
-document.addEventListener("DOMContentLoaded", setupLocationButton);
+function setupLocationButton() {
+  const input = document.getElementById("location");
+  if (!input || document.getElementById("useMyLocation")) return;
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.id = "useMyLocation";
+  button.textContent = "📍 Use my current location";
+  button.style.cssText = "margin-top:10px;background:#222;color:#d8b979;border:1px solid #d8b979;";
+
+  input.insertAdjacentElement("afterend",button);
+  input.addEventListener("input",() => deviceCoordinates = null);
+
+  button.addEventListener("click",() => {
+    if (!navigator.geolocation) {
+      alert("Please type your city or town instead.");
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Finding location...";
+
+    navigator.geolocation.getCurrentPosition(
+      position => {
+        deviceCoordinates = {
+          latitude:position.coords.latitude,
+          longitude:position.coords.longitude
+        };
+        input.value = "Current location selected";
+        button.textContent = "✓ Location selected";
+        button.disabled = false;
+      },
+      () => {
+        button.disabled = false;
+        button.textContent = "📍 Use my current location";
+        alert("Location access failed. Please type your city or town.");
+      }
+    );
+  });
+}
+
+document.addEventListener("DOMContentLoaded",setupLocationButton);
