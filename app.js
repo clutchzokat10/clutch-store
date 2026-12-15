@@ -140,7 +140,101 @@ function getStylePreference() {
 function getPersonality() {
   return getElementValue("personality");
 }
+// Give gifts an age-relevance score.
+function getAgeScore(gift, age) {
+  const years = Number(age);
 
+  if (!Number.isFinite(years) || years <= 0) return 0;
+
+  const tags = gift.tags || [];
+
+  if (years <= 12) {
+    if (tags.some(tag =>
+      ["sports", "art", "reading", "general"].includes(tag)
+    )) return 3;
+
+    if (tags.includes("beauty") || tags.includes("jewellery")) {
+      return -2;
+    }
+
+    return 1;
+  }
+
+  if (years <= 17) {
+    if (tags.some(tag =>
+      ["sports", "gaming", "music", "technology", "art"].includes(tag)
+    )) return 2;
+
+    return 0;
+  }
+
+  if (tags.some(tag =>
+    ["technology", "fashion", "jewellery", "beauty", "travel", "reading"].includes(tag)
+  )) return 2;
+
+  return 0;
+}
+
+// Give gifts an occasion-relevance score.
+function getOccasionScore(gift, occasion) {
+  const event = String(occasion || "").toLowerCase();
+  const tags = gift.tags || [];
+  const styles = gift.styles || [];
+  const name = gift.name.toLowerCase();
+
+  if (
+    event.includes("anniversary") ||
+    event.includes("valentine")
+  ) {
+    if (
+      tags.includes("jewellery") ||
+      styles.includes("personalised") ||
+      name.includes("photo")
+    ) return 3;
+  }
+
+  if (event.includes("graduation")) {
+    if (
+      tags.some(tag =>
+        ["technology", "reading", "fashion", "travel"].includes(tag)
+      ) ||
+      styles.includes("practical")
+    ) return 2;
+  }
+
+  if (
+    event.includes("birthday") ||
+    event.includes("christmas")
+  ) {
+    if (
+      styles.includes("fun") ||
+      tags.some(tag =>
+        ["general", "gaming", "music", "sports"].includes(tag)
+      )
+    ) return 2;
+  }
+
+  if (
+    event.includes("mother's day") ||
+    event.includes("father's day")
+  ) {
+    if (
+      styles.includes("thoughtful") ||
+      tags.some(tag =>
+        ["general", "jewellery", "beauty", "nature"].includes(tag)
+      )
+    ) return 2;
+  }
+
+  if (event.includes("just because")) {
+    if (
+      styles.includes("thoughtful") ||
+      styles.includes("practical")
+    ) return 1;
+  }
+
+  return 0;
+}
 function findGifts() {
   const interests = normaliseInterests(getElementValue("interests"));
   const currency = getCurrency();
@@ -154,6 +248,111 @@ function findGifts() {
   const occasion = getElementValue("occasion");
 
   let candidates = giftCatalogue.map(gift => {
+  const matchingTags = gift.tags.filter(tag =>
+    interests.includes(tag)
+  );
+
+  const styleMatches = styles.filter(style =>
+    gift.styles.includes(style)
+  ).length;
+
+  const personalityBonus =
+    personality === "sporty" && gift.tags.includes("sports") ? 1 :
+    personality === "techy" && gift.tags.includes("technology") ? 1 :
+    personality === "creative" && gift.tags.includes("art") ? 1 :
+    0;
+
+  const ageScore = getAgeScore(gift, age);
+  const occasionScore = getOccasionScore(gift, occasion);
+
+  return {
+    ...gift,
+    score:
+      matchingTags.length * 10 +
+      styleMatches * 2 +
+      personalityBonus +
+      ageScore +
+      occasionScore,
+    matchedTags: matchingTags
+  };
+}).filter(gift => {
+  const price = currency === "USD" ? gift.usd : gift.ghs;
+  const interestMatches =
+    interests.length === 0 || gift.matchedTags.length > 0;
+  const budgetMatches = !hasBudget || price <= budget;
+
+  return interestMatches && budgetMatches;
+});let candidates = giftCatalogue.map(gift => {
+  const matchingTags = gift.tags.filter(tag =>
+    interests.includes(tag)
+  );
+
+  const styleMatches = styles.filter(style =>
+    gift.styles.includes(style)
+  ).length;
+
+  const personalityBonus =
+    personality === "sporty" && gift.tags.includes("sports") ? 1 :
+    personality === "techy" && gift.tags.includes("technology") ? 1 :
+    personality === "creative" && gift.tags.includes("art") ? 1 :
+    0;
+
+  const ageScore = getAgeScore(gift, age);
+  const occasionScore = getOccasionScore(gift, occasion);
+
+  return {
+    ...gift,
+    score:
+      matchingTags.length * 10 +
+      styleMatches * 2 +
+      personalityBonus +
+      ageScore +
+      occasionScore,
+    matchedTags: matchingTags
+  };
+}).filter(gift => {
+  const price = currency === "USD" ? gift.usd : gift.ghs;
+  const interestMatches =
+    interests.length === 0 || gift.matchedTags.length > 0;
+  const budgetMatches = !hasBudget || price <= budget;
+
+  return interestMatches && budgetMatches;
+});let candidates = giftCatalogue.map(gift => {
+  const matchingTags = gift.tags.filter(tag =>
+    interests.includes(tag)
+  );
+
+  const styleMatches = styles.filter(style =>
+    gift.styles.includes(style)
+  ).length;
+
+  const personalityBonus =
+    personality === "sporty" && gift.tags.includes("sports") ? 1 :
+    personality === "techy" && gift.tags.includes("technology") ? 1 :
+    personality === "creative" && gift.tags.includes("art") ? 1 :
+    0;
+
+  const ageScore = getAgeScore(gift, age);
+  const occasionScore = getOccasionScore(gift, occasion);
+
+  return {
+    ...gift,
+    score:
+      matchingTags.length * 10 +
+      styleMatches * 2 +
+      personalityBonus +
+      ageScore +
+      occasionScore,
+    matchedTags: matchingTags
+  };
+}).filter(gift => {
+  const price = currency === "USD" ? gift.usd : gift.ghs;
+  const interestMatches =
+    interests.length === 0 || gift.matchedTags.length > 0;
+  const budgetMatches = !hasBudget || price <= budget;
+
+  return interestMatches && budgetMatches;
+});let candidates = giftCatalogue.map(gift => {
     const matchingTags = gift.tags.filter(tag => interests.includes(tag));
     const styleMatches = styles.filter(style => gift.styles.includes(style)).length;
     const personalityBonus =
