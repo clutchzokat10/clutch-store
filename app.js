@@ -129,7 +129,29 @@ function getCurrency() {
     KE: "KES",
     IN: "INR"
   };
+function setupCountryCurrency() {
+  const countrySelect = document.getElementById("country");
+  const currencySelect = document.getElementById("currency");
 
+  const countryCurrencies = {
+    GH: "GHS",
+    US: "USD",
+    GB: "GBP",
+    NG: "NGN",
+    CA: "CAD",
+    EU: "EUR",
+    AU: "AUD",
+    ZA: "ZAR",
+    KE: "KES",
+    IN: "INR"
+  };
+
+  countrySelect.addEventListener("change", function () {
+    currencySelect.value = countryCurrencies[countrySelect.value] || "GHS";
+  });
+}
+
+setupCountryCurrency();
   return countryCurrencies[country] || "GHS";
 }
 function getLocationText() {
