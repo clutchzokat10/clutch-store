@@ -1,97 +1,170 @@
 
+/* =================================
+   CLUTCH STORE — LUXURY DESIGN
+================================= */
+
+:root {
+  --background: #0b0b0b;
+  --surface: #171717;
+  --surface-light: #22201b;
+  --gold: #d8b979;
+  --gold-light: #f0d69e;
+  --gold-dark: #94723a;
+  --text: #f5e8d0;
+  --muted: #b9ad98;
+  --border: rgba(216, 185, 121, 0.3);
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-body {
-  background: #111111;
-  color: #f5e8d0;
-  font-family: Arial, sans-serif;
-  line-height: 1.6;
+html {
+  scroll-behavior: smooth;
 }
+
+body {
+  background:
+    radial-gradient(ellipse at top, #282116 0%, #0b0b0b 55%);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* HEADER */
 
 header {
   text-align: center;
   padding: 30px 15px;
-  background: #1b1915;
-  border-bottom: 1px solid #b99b60;
+  background: rgba(15, 15, 15, 0.95);
+  border-bottom: 1px solid var(--gold-dark);
 }
 
 header h1 {
-  color: #d8b979;
-  letter-spacing: 4px;
-  font-size: 30px;
+  color: var(--gold);
+  letter-spacing: 6px;
+  font-size: clamp(25px, 5vw, 38px);
+  font-weight: 800;
 }
 
 header p {
-  color: #b99b60;
+  color: var(--gold-light);
   font-size: 11px;
-  letter-spacing: 3px;
+  letter-spacing: 5px;
+  margin-top: 5px;
 }
 
+/* MAIN */
+
 main {
-  max-width: 650px;
+  max-width: 850px;
   margin: auto;
-  padding: 20px;
+  padding: 30px 20px;
 }
+
+/* HERO */
 
 .hero {
   text-align: center;
-  padding: 45px 20px;
-  background: linear-gradient(135deg, #292319, #111111);
-  border: 1px solid #655234;
-  border-radius: 15px;
-  margin-bottom: 25px;
+  padding: 75px 25px;
+  background:
+    linear-gradient(135deg, #292319, #15130f 60%, #0b0b0b);
+  border: 1px solid var(--gold-dark);
+  border-radius: 18px;
+  margin-bottom: 30px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.35);
 }
 
 .hero h2 {
-  color: #e3c68c;
-  font-size: 30px;
-  margin-bottom: 10px;
+  color: var(--gold-light);
+  font-size: clamp(30px, 5vw, 46px);
+  line-height: 1.2;
+  margin-bottom: 15px;
 }
 
 .hero p {
-  color: #c8baa0;
+  color: var(--muted);
+  max-width: 520px;
+  margin: auto;
+  font-size: 16px;
 }
 
+/* GIFT FORM */
+
 .gift-form {
-  background: #1b1b1b;
-  padding: 25px;
-  border-radius: 15px;
-  border: 1px solid #51432e;
+  background: rgba(23, 23, 23, 0.96);
+  padding: clamp(20px, 5vw, 40px);
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
 }
 
 .gift-form h2 {
-  color: #e3c68c;
-  margin-bottom: 20px;
+  color: var(--gold-light);
+  font-size: 26px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 15px;
 }
+
+/* LABELS */
 
 label {
   display: block;
-  margin: 16px 0 7px;
-  color: #dfc995;
+  margin: 20px 0 8px;
+  color: var(--gold-light);
+  font-size: 14px;
+  font-weight: 600;
 }
 
-input, select, textarea {
+/* INPUTS */
+
+input,
+select,
+textarea {
+  display: block;
   width: 100%;
-  padding: 13px;
-  border: 1px solid #635337;
-  border-radius: 8px;
-  background: #292929;
+  padding: 14px;
+  border: 1px solid #51452f;
+  border-radius: 9px;
+  background: #242424;
   color: white;
   font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(216, 185, 121, 0.12);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #928879;
+}
+
+select option {
+  background: #242424;
+  color: white;
 }
 
 textarea {
-  min-height: 100px;
+  min-height: 110px;
   resize: vertical;
 }
 
+/* BUDGET */
+
 .budget {
   display: flex;
-  gap: 10px;
+  gap: 12px;
 }
 
 .budget select {
@@ -100,32 +173,125 @@ textarea {
 
 .budget input {
   flex: 1;
+  min-width: 0;
 }
+
+/* BUTTONS */
 
 button {
   width: 100%;
   padding: 16px;
-  margin-top: 25px;
-  border: none;
-  border-radius: 8px;
-  background: #d8b979;
+  margin-top: 28px;
+  border: 1px solid var(--gold-light);
+  border-radius: 9px;
+  background: linear-gradient(135deg, #d8b979, #b38c45);
   color: #17130c;
-  font-weight: bold;
+  font-weight: 800;
   font-size: 15px;
+  letter-spacing: 1px;
   cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
 }
 
 button:hover {
-  background: #f0d69e;
+  background: linear-gradient(135deg, #f0d69e, #d8b979);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(216, 185, 121, 0.2);
 }
 
-#results {
-  margin-top: 20px;
-  color: #f5e8d0;
+button:active {
+  transform: translateY(0);
 }
+
+/* RESULTS */
+
+#results {
+  margin-top: 30px;
+  color: var(--text);
+}
+
+#results h2 {
+  color: var(--gold-light);
+  margin-bottom: 10px;
+}
+
+#results > p {
+  color: var(--muted);
+  margin-bottom: 15px;
+}
+
+/* GIFT CARDS */
+
+.gift-card {
+  background: linear-gradient(145deg, #211f1a, #151515) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 14px !important;
+  padding: 22px !important;
+  margin: 18px 0 !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.gift-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold) !important;
+}
+
+.gift-card h3 {
+  color: var(--gold-light);
+  font-size: 20px;
+  margin: 5px 0 10px;
+}
+
+.gift-card p {
+  margin: 7px 0;
+}
+
+/* FOOTER */
 
 footer {
   text-align: center;
-  padding: 25px;
-  color: #b99b60;
+  padding: 30px 15px;
+  margin-top: 40px;
+  color: var(--gold);
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 600px) {
+  main {
+    padding: 18px 12px;
+  }
+
+  .hero {
+    padding: 50px 18px;
+  }
+
+  .gift-form {
+    padding: 20px 16px;
+  }
+
+  header h1 {
+    letter-spacing: 3px;
+  }
+
+  .budget {
+    gap: 8px;
+  }
+
+  .gift-card {
+    padding: 17px !important;
+  }
+}
+
+/* ACCESSIBILITY */
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
 }
