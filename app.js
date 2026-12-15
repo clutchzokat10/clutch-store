@@ -218,9 +218,15 @@ function findGifts() {
   }
 
   if (recommendations.length === 0) {
-    results.innerHTML = "<h2>No matching gifts found</h2><p>Try increasing your budget or entering different interests.</p>";
-    return;
-  }
+  results.innerHTML = `
+    <h2>Gift matching diagnostic</h2>
+    <p>Interests detected: ${interests.join(", ") || "NONE"}</p>
+    <p>Matching gifts found: ${candidates.length}</p>
+    <p>Currency: ${currency}</p>
+    <p>Budget: ${hasBudget ? budget : "No budget limit"}</p>
+  `;
+  return;
+}
 
   const cards = recommendations.map((gift,index) => {
     const price = currency === "USD" ? `$${gift.usd}` : `GH₵${gift.ghs}`;
