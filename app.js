@@ -115,9 +115,23 @@ function normaliseInterests(raw) {
 }
 
 function getCurrency() {
-  return String(getElementValue("currency")).toUpperCase() === "USD" ? "USD" : "GHS";
-}
+  const country = getElementValue("country").toUpperCase();
 
+  const countryCurrencies = {
+    GH: "GHS",
+    US: "USD",
+    GB: "GBP",
+    NG: "NGN",
+    CA: "CAD",
+    EU: "EUR",
+    AU: "AUD",
+    ZA: "ZAR",
+    KE: "KES",
+    IN: "INR"
+  };
+
+  return countryCurrencies[country] || "GHS";
+}
 function getLocationText() {
   if (deviceCoordinates) {
     return `${deviceCoordinates.latitude},${deviceCoordinates.longitude}`;
