@@ -5,10 +5,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#111111">
+  <meta name="description" content="Find thoughtful, personalised gifts with CLUTCH STORE.">
   <title>CLUTCH STORE | Find the Perfect Gift</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
   <header>
     <h1>CLUTCH STORE</h1>
     <p>THE ART OF GIFTING</p>
@@ -23,50 +25,86 @@
     <section class="gift-form">
       <h2>Let's find a gift 🎁</h2>
 
-      <label>Who are you buying for?</label>
+      <label for="recipient">Who are you buying for?</label>
       <select id="recipient">
         <option>Friend</option>
         <option>Boyfriend / Girlfriend</option>
         <option>Mother / Father</option>
         <option>Brother / Sister</option>
+        <option>Grandparent</option>
+        <option>Teacher</option>
         <option>Someone else</option>
       </select>
 
-      <label>How old are they?</label>
-      <input id="age" type="number" placeholder="Enter their age">
+      <label for="age">How old are they?</label>
+      <input id="age" type="number" min="1" max="120" placeholder="Enter their age">
 
-      <label>What's the occasion?</label>
+      <label for="occasion">What's the occasion?</label>
       <select id="occasion">
         <option>Birthday</option>
         <option>Anniversary</option>
         <option>Graduation</option>
         <option>Christmas</option>
         <option>Valentine's Day</option>
+        <option>Mother's Day</option>
+        <option>Father's Day</option>
         <option>Just because</option>
       </select>
 
-      <label>What do they like?</label>
+      <label for="interests">What do they like?</label>
       <textarea id="interests" placeholder="Gaming, football, fashion, music..."></textarea>
 
-      <label>What's your budget?</label>
+      <label for="personality">Describe their personality</label>
+      <select id="personality">
+        <option value="sporty">Sporty and energetic</option>
+        <option value="creative">Creative and artistic</option>
+        <option value="funny">Funny and playful</option>
+        <option value="stylish">Stylish and fashionable</option>
+        <option value="quiet">Quiet and thoughtful</option>
+        <option value="adventurous">Adventurous</option>
+        <option value="techy">Loves technology</option>
+        <option value="practical">Practical and organised</option>
+      </select>
+
+      <label for="giftStyle">What type of gift would they prefer?</label>
+      <select id="giftStyle">
+        <option value="any">Surprise me</option>
+        <option value="practical">Something useful</option>
+        <option value="personalised">Something personalised</option>
+        <option value="luxury">Something luxurious</option>
+        <option value="experience">An experience or activity</option>
+        <option value="fun">Something fun and unusual</option>
+      </select>
+
+      <label for="giftFeeling">How should the gift feel?</label>
+      <select id="giftFeeling">
+        <option value="thoughtful">Thoughtful and meaningful</option>
+        <option value="impressive">Impressive and special</option>
+        <option value="romantic">Romantic</option>
+        <option value="fun">Fun and exciting</option>
+        <option value="simple">Simple but useful</option>
+      </select>
+
+      <label for="currency">Choose your currency</label>
       <div class="budget">
         <select id="currency">
           <option value="GHS">GHS ₵</option>
           <option value="USD">USD $</option>
         </select>
-        <input id="budget" type="number" placeholder="Your budget">
+        <input id="budget" type="number" min="1" placeholder="Your budget">
       </div>
 
-      <label>Where are you located?</label>
+      <label for="location">Where are you located?</label>
       <input id="location" placeholder="e.g. Accra, Ghana">
 
-      <button onclick="findGifts()">FIND THE PERFECT GIFTS ✨</button>
+      <button type="button" onclick="findGifts()">FIND THE PERFECT GIFTS ✨</button>
 
-      <div id="results"></div>
+      <div id="results" aria-live="polite"></div>
     </section>
   </main>
 
   <footer>CLUTCH STORE © 2026</footer>
+
   <script src="app.js"></script>
 </body>
 </html>
